@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お金の4つの分け方｜RENEW 3ヶ年計画（2027–2029）</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 理事・事務局・パートナーに見せる計画書。読み物だが、開いた瞬間に3年の上り坂が見える
+   IDEA 工房ののれんと階段。朱の幕を開けると、2027→2029と段が上がっていく
+   PICTURE 冒頭の朱の帯いっぱいに、3年を3段の階段で描く。その下に5本の柱を色の帯で
+   COLOUR 白地、墨 #17120f、主役は越前の朱 #d7361f、柱ごとに緑・桃・青・黄を補助に
+   TYPE 見出し Noto Sans JP 900、本文 Noto Sans JP 400/700
+   LAYOUT PCは題字を上、階段を横いっぱいに。スマホは題字→縦に伸びる段→柱の順 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141110);--ink:light-dark(#17120f,#f1ece8);--sub:light-dark(#5e5651,#b3aaa4);--line:light-dark(#e7e1dc,#342d29);--soft:light-dark(#fbf6f2,#1d1916);--red:light-dark(#d7361f,#ff6b55);--redbg:light-dark(#fde9e5,#3d1c16);--shu:#d7361f;--shu2:#b42a16;--p1:#d7361f;--p2:#1f9467;--p3:#d1336f;--p4:#2563d6;--p5:#f0b400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto}
+.gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.dg{font-family:"Noto Sans JP",sans-serif;font-weight:900;letter-spacing:-.01em}
+/* hero */
+.hero{background:var(--shu);color:#fff;padding-top:clamp(28px,5vw,60px);position:relative;overflow:hidden}
+.hero .in{max-width:1180px;margin:0 auto}
+.hero .meta{font-size:14px;opacity:.92;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,5.6vw,64px);line-height:1.08;margin:0;text-wrap:balance}
+.hero .lead{font-size:clamp(17px,1.9vw,21px);line-height:1.6;margin:16px 0 0;max-width:34em;font-weight:700}
+.hero .lead small{font-weight:400;font-size:13px;opacity:.9;margin-left:6px}
+.hero a.cite{background:#fff;color:var(--shu2)}
+.st a.cite{background:var(--redbg);color:var(--shu)}.st:nth-child(3) a.cite{background:#fff;color:var(--shu2)}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);align-items:end;margin-top:clamp(24px,4vw,44px);height:clamp(320px,34vw,390px)}
+.st{background:#fff;color:var(--ink);border-radius:14px 14px 0 0;padding:16px clamp(12px,1.6vw,22px);display:flex;flex-direction:column;gap:6px;transform-origin:bottom;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.st:nth-child(1){height:64%;animation-delay:.05s}.st:nth-child(2){height:82%;animation-delay:.2s}.st:nth-child(3){height:100%;animation-delay:.35s;background:#17120f;color:#fff}
+.st .y{font-size:clamp(26px,3.6vw,44px);line-height:1;color:var(--shu)}
+.st:nth-child(3) .y{color:#ffb4a6}
+.st .k{font-size:13px;color:#7a706a}.st:nth-child(3) .k{color:#cfc5bf}
+.st .w{font-weight:700;font-size:clamp(14px,1.5vw,17px);line-height:1.5}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.st{animation:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.stairs{grid-template-columns:1fr;height:auto;align-items:start;gap:8px}.st{height:auto!important;border-radius:12px;animation:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px}.st:nth-child(1){margin-right:24%}.st:nth-child(2){margin-right:12%}.st .w{flex-basis:100%}.hero{padding-bottom:20px}}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1180px;margin:0 auto}
+.pi{padding:16px 14px 18px;border-top:10px solid var(--c);text-decoration:none;color:inherit;display:block;transition:background .2s}
+.pi:hover,.pi:focus-visible{background:var(--soft);outline:none}
+.pi b{display:block;font-size:17px;line-height:1.35}
+.pi span{display:block;font-size:13px;color:var(--sub);line-height:1.6;margin-top:6px}
+.pi i{font-style:normal;font-family:"Noto Sans JP",sans-serif;font-weight:900;color:var(--c);font-size:13px}
+@media(max-width:760px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pi:last-child{grid-column:1/-1}}
+/* figures strip */
+.nums{display:flex;flex-wrap:wrap;max-width:1180px;margin:0 auto;border-block:1px solid var(--line)}
+.nums div{flex:1 1 9.5em;padding:16px 14px;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(26px,3vw,36px);line-height:1.1;white-space:nowrap}
+.nums b em{font-style:normal;font-size:.5em;margin-left:2px}
+.nums span{font-size:13px;color:var(--sub);line-height:1.5;display:block;margin-top:4px}
+.nums .up{color:var(--p2)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;max-width:1180px}
+nav.toc a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;padding:6px 11px;border-radius:999px;white-space:nowrap}
+nav.toc a:hover{color:var(--ink);background:var(--soft)}
+nav.toc a.now{background:var(--ink);color:var(--bg)}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--red);width:0}
+/* body */
+.sec{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.sec.alt{background:var(--soft)}
+h2{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+h2::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--red);border-radius:50%;margin-right:.35em;vertical-align:.12em}
+h3{font-size:20px;line-height:1.45;margin:36px 0 10px}
+h3.pl{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.pn{flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:15px}
+.p1{--c:var(--p1)}.p2{--c:var(--p2)}.p3{--c:var(--p3)}.p4{--c:var(--p4)}.p5{--c:var(--p5)}
+.p5 .pn{color:#17120f}
+p,li{max-width:70ch}
+ul,ol{padding-left:1.4em}li{margin:5px 0}li p{margin:0}
+li::marker{color:var(--red)}
+a{color:inherit;text-underline-offset:3px}
+strong{font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--p5) 45%,transparent) 0)}
+.scroll{overflow-x:auto;margin:18px 0;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--redbg)}
+figure.dia{margin:22px 0 10px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 0 0 1px var(--line)}
+figure.dia img{display:block;width:100%;height:auto}
+figure.dia figcaption{font-size:13px;color:#6b625c;padding:6px 4px 0}
+li[data-checked] p{display:flex;gap:8px}input[type=checkbox]{margin-top:8px;accent-color:var(--red)}
+.cites{white-space:nowrap}
+a.cite{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 4px;margin:0 1px;border-radius:999px;background:var(--redbg);color:var(--red);font-size:12px;font-weight:700;line-height:1;text-decoration:none;vertical-align:.18em;cursor:pointer;transition:transform .15s}
+a.cite:hover,a.cite:focus-visible,a.cite.on{background:var(--red);color:#fff;outline:none;transform:scale(1.12)}
+ol.refs{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+ol.refs li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin:0;max-width:none;transition:background .4s}
+ol.refs li.hl{background:var(--redbg);border-color:var(--red)}
+.rn{flex:none;display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700}
+#pop{position:absolute;z-index:20;max-width:min(340px,calc(100vw - 24px));background:var(--bg);border:2px solid var(--red);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.16);padding:12px 14px;font-size:14px;line-height:1.6;display:none}
+#pop .n{color:var(--red);font-weight:700;margin-right:6px}
+#pop .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#pop .acts a{font:inherit;font-size:13px;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+#pop .acts a.go{background:var(--red);color:#fff;border-color:var(--red)}
+#pop .none{color:var(--sub);font-size:13px;margin-top:6px}
+footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px);font-size:13px}
+footer .wrap{max-width:1180px}
+.tag{display:inline-block;font-size:.72em;font-weight:700;line-height:1;padding:.28em .55em;margin:0 .3em;border-radius:999px;vertical-align:.12em;white-space:nowrap}.tag.ok{background:#e3f1e6;color:#1f6b35}.tag.open{background:#fdf0d8;color:#8a5a00}.tag.tmp{background:transparent;color:#666;border:1px dashed #999}
+</style></head><body>
+<header class="hero gut"><div class="in">
+<p class="meta"><a href="index.html" style="color:inherit">RENEW 3ヶ年計画 2027–2029</a> ・ 別紙</p>
+<h1 class="dg">お金の4つの分け方</h1>
+<p class="lead">お金の形は「RENEWが何を提供できるか」で決まる。協賛・スポンサー・補助金・助成金・寄付・共創を、チームで同じ言葉で呼ぶために。</p>
+</div></header>
+<nav class="toc" aria-label="章"><div class="wrap"><a href="#お金の4つの形">4つの形</a><a href="#迷ったときの見分け方">見分け方</a><a href="#呼び方の言い換え">言い換え</a><a href="#集計">集計</a><a href="#参照資料">参照資料</a></div><div id="bar"></div></nav>
+<section class="sec"><div class="wrap"><h2 id="お金の4つの形">お金の4つの形</h2>
+<p>RENEWにお金や力を出してくれる相手を、4つの形に分けて呼びます。分ける基準は<strong>RENEWが何を提供できるか（相手が何を受け取るか）</strong>です。分け方そのものは<span class="tag open">未協議</span>で、12/16の作業会で確かめ、12/18の反省会で共有します。</p>
+<figure class="dia"><img src="money.png" alt="お金の4つの形：協賛・スポンサー・補助金・助成金・寄付・共創" loading="lazy"><figcaption>お金の4つの形と、RENEWが提供できるもの</figcaption></figure>
+<div class="scroll"><table><thead><tr><th></th><th>協賛</th><th>スポンサー</th><th>補助金・助成金・寄付</th><th>共創</th></tr></thead><tbody><tr><td><strong>RENEWが提供できるもの</strong></td><td>産地を応援する機会。見返りは小さい</td><td>名前を出す場・企画の場、お客さんにつながる機会</td><td>計画どおりの実施と、成果の報告</td><td>産地の工房・つくり手とのつながり。ツアー・商品を一緒につくる</td></tr><tr><td><strong>お金は動くか</strong></td><td>動く</td><td>動く</td><td>動く</td><td>動かない</td></tr><tr><td><strong>主な出し手</strong></td><td>企業（地元企業が多い）</td><td>企業</td><td>国・自治体・財団</td><td>企業</td></tr><tr><td><strong>例</strong></td><td>村田製作所の名前が挙がった<span class="cites"><a class="cite" href="#ref-3" data-n="3">3</a></span>。いま「協賛先」と呼んでいるMUFG・福井銀行<span class="cites"><a class="cite" href="#ref-13" data-n="13">13</a></span><span class="tag tmp">仮置き</span></td><td>JR西日本<span class="cites"><a class="cite" href="#ref-3" data-n="3">3</a><a class="cite" href="#ref-13" data-n="13">13</a></span></td><td>トヨタ財団、企業版ふるさと納税など<span class="cites"><a class="cite" href="#ref-3" data-n="3">3</a><a class="cite" href="#ref-13" data-n="13">13</a></span></td><td>まだない<span class="tag tmp">仮置き</span></td></tr><tr><td><strong>守ること</strong></td><td>RENEWの色を壊さない。10万円で10万円の仕事はしない<span class="cites"><a class="cite" href="#ref-3" data-n="3">3</a></span></td><td>見返りは6分類（冠・食・足・素材・展示・人）から選ぶ。大企業には小さな提案から<span class="cites"><a class="cite" href="#ref-1" data-n="1">1</a></span></td><td>要項が合わなければ取らない<span class="tag ok">協議済</span><span class="cites"><a class="cite" href="#ref-11" data-n="11">11</a><a class="cite" href="#ref-12" data-n="12">12</a></span>。柱に合うものだけ狙う<span class="tag open">未協議</span><span class="cites"><a class="cite" href="#ref-1" data-n="1">1</a></span></td><td>主導権は渡さない。任せることと握ることを先に決める<span class="cites"><a class="cite" href="#ref-11" data-n="11">11</a></span><span class="tag tmp">仮置き</span></td></tr></tbody></table></div>
+<p>どの形でも、特別扱いはしません。協賛の見返りに見える形も避けます<span class="cites"><a class="cite" href="#ref-11" data-n="11">11</a></span><span class="tag open">未協議</span>。</p>
+</div></section><section class="sec alt"><div class="wrap"><h2 id="迷ったときの見分け方">迷ったときの見分け方</h2>
+<p>上から順に問います。</p>
+<div class="scroll"><table><thead><tr><th>順</th><th>問い</th><th>はい</th><th>いいえ</th></tr></thead><tbody><tr><td>1</td><td>お金は動くか</td><td>2へ</td><td><strong>共創</strong></td></tr><tr><td>2</td><td>相手に、はっきりした見返りがあるか（名前が出る・RENEWの場を使える・自社のお客さんが増える）</td><td><strong>スポンサー</strong></td><td>3へ</td></tr><tr><td>3</td><td>出し手は国・自治体・財団か</td><td><strong>補助金・助成金・寄付</strong></td><td><strong>協賛</strong></td></tr></tbody></table></div>
+<p><strong>例：JR西日本</strong>　1. お金は動く → はい。2. 協賛金でシャトルバスを充実させ、JRのお客さんが増える → はい。なので<strong>スポンサー</strong>です<span class="cites"><a class="cite" href="#ref-3" data-n="3">3</a></span>。社内の資料では「協賛」と呼んでいますが<span class="cites"><a class="cite" href="#ref-13" data-n="13">13</a></span>、中身はスポンサーです。</p>
+</div></section><section class="sec"><div class="wrap"><h2 id="呼び方の言い換え">呼び方の言い換え</h2>
+<div class="scroll"><table><thead><tr><th>いまの言い方</th><th>これからの言い方</th><th>理由</th></tr></thead><tbody><tr><td>JR西日本協賛、既存協賛先（JR西日本）</td><td><strong>JR西日本スポンサー</strong></td><td>協賛金でシャトルバスを充実させ、JRの利用が増える形のため<span class="cites"><a class="cite" href="#ref-3" data-n="3">3</a><a class="cite" href="#ref-13" data-n="13">13</a></span></td></tr><tr><td>協賛候補（メンバーの調べ、12/2）</td><td><strong>スポンサー・共創の候補</strong></td><td>判定の基準が「自社の利用・売上が数字で返る仕組み」のため</td></tr><tr><td>共催スポンサー（12/18に出す拡大案）</td><td><strong>決める</strong></td><td>4つのどれを指すか、資料に定義がない<span class="cites"><a class="cite" href="#ref-2" data-n="2">2</a><a class="cite" href="#ref-8" data-n="8">8</a></span></td></tr><tr><td>出資者（中川政七商店）、既存協賛先（MUFG、福井銀行など）</td><td><strong>決める</strong></td><td>いまの出し手が4つのどれに当たるか、まだ整理されていない<span class="cites"><a class="cite" href="#ref-8" data-n="8">8</a><a class="cite" href="#ref-13" data-n="13">13</a></span></td></tr></tbody></table></div>
+</div></section><section class="sec alt"><div class="wrap"><h2 id="集計">集計</h2>
+<div class="scroll"><table><thead><tr><th>指標</th><th>分け方</th></tr></thead><tbody><tr><td>協賛・スポンサー収入（本編「3ヶ年の成果指標」）</td><td>2027年から協賛とスポンサーを分けて集計する</td></tr><tr><td>帳簿の科目名</td><td>上の4つの呼び方とそろえる<span class="tag tmp">仮置き</span></td></tr></tbody></table></div>
+</div></section><section class="sec"><div class="wrap"><h2 id="参照資料">参照資料</h2>
+<p>番号は本編（<a href="index.html#参照資料">RENEW 3ヶ年計画</a>）の参照資料と同じです。</p>
+<ol class="refs"><li id="ref-1"><span class="rn">1</span><div><p><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1YRImUaXUKL1dqSXD4kj9_hm3h-mlyUGfExhwF0fQkPg">11/25 下準備MTG 議事録</a></p></div></li><li id="ref-2"><span class="rn">2</span><div><p><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1QbFAubstoD1SzxWDxIak3A74gCpiRSFWHA4aMoQi1Uw">12/1 MTG 議事録</a></p></div></li><li id="ref-3"><span class="rn">3</span><div><p><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/10c5S7CXAMgdPtoSM_GI4hy14gsAevvIv1gwJZAKYrQQ">RENEW 反省会資料（11/10）</a></p></div></li><li id="ref-8"><span class="rn">8</span><div><p><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1mCfPzzGFuggKITBeOhCkDwLVJoWvIkKhoeDnWuf_EMM">12/8 RENEW下準備_全体進行メモ</a></p></div></li><li id="ref-11"><span class="rn">11</span><div><p><a target="_blank" rel="noopener" href="https://muse.ai/s/renewdi-0zhang-bodo-yue-lan-yong-cxj6xey84xixg1xy/MSCHurkksHHWjwMT6d9HJc11s3L5KcTwWn6fh0Spzrk">RENEW第0章 ボード（muse・閲覧用、全201件）</a></p></div></li><li id="ref-12"><span class="rn">12</span><div><p><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1hwVNGeuNMe_e4P1ljR8VJR4MJxCkMvye8OInAJiRvvM/edit?tab=t.se4ea3wf1zjs">2025年6月6日 分科会 議事録（小規模事業者補助金を提出しない判断）</a></p></div></li><li id="ref-13"><span class="rn">13</span><div><p><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1NGvZff2ZL8bTq7m-kf5g_6yiM8tbwh91/view">RENEW協賛金 拡大調査（11/24 調査メモ。無償型とお返し型の2軸）</a></p></div></li></ol>
+</div></section>
+<script>{
+const R={"1": {"t": "11/25 下準備MTG 議事録", "u": "https://docs.google.com/document/d/1YRImUaXUKL1dqSXD4kj9_hm3h-mlyUGfExhwF0fQkPg"}, "2": {"t": "12/1 MTG 議事録", "u": "https://docs.google.com/document/d/1QbFAubstoD1SzxWDxIak3A74gCpiRSFWHA4aMoQi1Uw"}, "3": {"t": "RENEW 反省会資料（11/10）", "u": "https://docs.google.com/document/d/10c5S7CXAMgdPtoSM_GI4hy14gsAevvIv1gwJZAKYrQQ"}, "4": {"t": "2028年までの5カ年計画（1228事業計画書_5カ年計画.pdf）", "u": ""}, "5": {"t": "産業環境の図（2024年版 241016、2026年版）", "u": "https://drive.google.com/file/d/1zPmla4WsSqcBRDNdp_L5H7wTTFCFG_4J"}, "6": {"t": "未来予想図（241008_4th2.pdf）", "u": ""}, "7": {"t": "RENEW/2026 実績報告書（12/3、12/4最新版）", "u": "https://docs.google.com/document/d/1RjOx7YdaZAi5KEd3CglH92S_cZl18MtYmkRPpLlaUDA"}, "8": {"t": "12/8 RENEW下準備_全体進行メモ", "u": "https://docs.google.com/document/d/1mCfPzzGFuggKITBeOhCkDwLVJoWvIkKhoeDnWuf_EMM"}, "9": {"t": "SOE_MVV構築ボード（Miro）", "u": "https://miro.com/app/board/uXjVGcHAFQ0=/"}, "10": {"t": "Asana「RENEW下準備チーム」＞「3ヶ年計画」セクションのタスク", "u": ""}, "11": {"t": "RENEW第0章 ボード（muse・閲覧用、全201件）", "u": "https://muse.ai/s/renewdi-0zhang-bodo-yue-lan-yong-cxj6xey84xixg1xy/MSCHurkksHHWjwMT6d9HJc11s3L5KcTwWn6fh0Spzrk"}, "12": {"t": "2025年6月6日 分科会 議事録（小規模事業者補助金を提出しない判断）", "u": "https://docs.google.com/document/d/1hwVNGeuNMe_e4P1ljR8VJR4MJxCkMvye8OInAJiRvvM/edit?tab=t.se4ea3wf1zjs"}};
+const pop=document.getElementById('pop');let cur=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function close(){pop.style.display='none';if(cur)cur.classList.remove('on');cur=null}
+function open(a){
+  const n=a.dataset.n,r=R[n];if(!r)return;
+  if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+  pop.innerHTML=`<div><span class="n">［${esc(n)}］</span>${esc(r.t)}</div>`+
+   (r.u?'':`<div class="none">リンクはありません（ファイル名のみ）</div>`)+
+   `<div class="acts">${r.u?`<a class="go" target="_blank" rel="noopener" href="${esc(r.u)}">資料を開く</a>`:''}<a href="#ref-${esc(n)}" class="jump">参照資料一覧で見る</a></div>`;
+  pop.style.display='block';
+  const b=a.getBoundingClientRect(),w=pop.offsetWidth;
+  let x=b.left+scrollX+b.width/2-w/2;x=Math.max(12+scrollX,Math.min(x,scrollX+document.documentElement.clientWidth-w-12));
+  pop.style.left=x+'px';pop.style.top=(b.bottom+scrollY+8)+'px';
+  pop.querySelector('.jump').addEventListener('click',e=>{e.preventDefault();hl(n);close()});
+}
+function hl(n){const li=document.getElementById('ref-'+n);if(!li)return;li.scrollIntoView({block:'center'});li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),1800)}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.cite[data-n]');
+  if(a){e.preventDefault();cur===a?close():open(a);return}
+  if(!e.target.closest('#pop'))close();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('resize',close);
+const nav=[...document.querySelectorAll('nav.toc a')],bar=document.getElementById('bar');
+const hs=nav.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+function onScroll(){const d=document.documentElement;bar.style.width=(100*scrollY/Math.max(1,d.scrollHeight-innerHeight))+'%';
+ let k=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});
+ nav.forEach((a,i)=>a.classList.toggle('now',i===k));
+ if(k>=0){const a=nav[k],w=a.parentElement;if(a.offsetLeft<w.scrollLeft||a.offsetLeft+a.offsetWidth>w.scrollLeft+w.clientWidth)w.scrollLeft=a.offsetLeft-16}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}</script>
+</body></html>
