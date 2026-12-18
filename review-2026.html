@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENEW/2026 サイト導線の振り返り</title>
+<meta name="claude:search" content="RENEW/2026公式サイトの会期中と会期前の使われ方をGA4データで振り返る、サイト改善の反省会議用ページ。公式サイトと同じ白地と赤、重なる赤い円、中央揃えの見出しに赤い下線、グレーの曲線セクションのトーンでまとめた。サイトの階層図に表示回数と滞在時間を重ね、計画期と会期中の比較、入口ページの前年比較、仮説ごとの検証、すぐ直せる不具合を載せている。UX振り返り、導線分析とも呼べる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141414);--ink:light-dark(#000000,#f2f2f2);--sub:light-dark(#666666,#adadad);
+--gray:light-dark(#f0f0f0,#1f1f1f);--card:light-dark(#ffffff,#2a2a2a);--line:light-dark(#dddddd,#333333);
+--red:#e20000;--redt:light-dark(#e20000,#ff4d40);--bub:light-dark(rgba(226,0,0,.28),rgba(255,77,64,.22));
+--prev:light-dark(#b3b3b3,#6b6b6b);--prevt:light-dark(#757575,#a0a0a0);--pink:light-dark(#f7b3b3,#7a2a26);
+--din:ff-din-paneuropean,"Barlow","Noto Sans JP",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.8 "游ゴシック体","Yu Gothic",YuGothic,"Noto Sans JP","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","メイリオ",Meiryo,sans-serif;overflow-x:clip}
+@supports (font-variation-settings:normal){body{font-family:"Noto Sans JP","游ゴシック体","Yu Gothic",YuGothic,"Hiragino Kaku Gothic Pro",Meiryo,sans-serif}}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.5}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.small{font-size:13px;color:var(--sub);line-height:1.7}
+.num{font-family:var(--din);font-weight:600;letter-spacing:.02em}
+
+/* header */
+.hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:22px;height:56px;max-width:none;overflow-x:auto;white-space:nowrap}
+.mark{display:flex;align-items:center;gap:10px;flex:none;font:500 19px/1 var(--din);letter-spacing:.18em}
+.mark i{position:relative;width:48px;height:30px;flex:none}
+.mark i::before,.mark i::after{content:"";position:absolute;top:0;width:30px;height:30px;border-radius:50%;background:var(--red);opacity:.9}
+.mark i::before{left:0}.mark i::after{left:18px}
+.mark small{font-size:12px;letter-spacing:.04em;margin-left:2px}
+.hd nav{display:flex;gap:20px;margin-left:auto}
+.hd nav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.04em;position:relative;padding:4px 0}
+.hd nav a:hover,.hd nav a:focus-visible{color:var(--redt);outline:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(60px,9vw,110px) 0 clamp(44px,6vw,72px)}
+.hero .wrap{position:relative}
+.hero .rv{font:600 clamp(56px,9vw,104px)/1 var(--din);letter-spacing:.14em;margin-right:-.14em}
+.hero .ey{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin-top:10px}
+.hero h1{font-size:clamp(22px,2.8vw,32px);letter-spacing:.06em;margin:clamp(28px,4vw,44px) auto 16px;max-width:20em;line-height:1.55}
+.hero h1 em{font-style:normal;color:var(--redt)}
+.hero .lead{max-width:40em;margin:0 auto;font-size:14px;letter-spacing:.03em}
+.periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(30px,4vw,44px);text-align:center}
+.pd{background:var(--gray);border-radius:1rem;padding:16px 14px}
+.pd.r{background:var(--red);color:#fff}
+.pd .pl{font-size:12px;font-weight:700;letter-spacing:.08em}
+.pd b{display:block;font:600 clamp(20px,2.2vw,26px)/1.25 var(--din);letter-spacing:.02em;margin:4px 0}
+.pd b small{font-size:.62em;letter-spacing:.06em}
+.pd em{display:block;font-style:normal;font-size:12px;opacity:.9}
+.pd:not(.r) em{color:var(--sub)}
+
+/* sections */
+.sec{padding:clamp(56px,7vw,90px) 0;scroll-margin-top:56px}
+.sec.g{background:var(--gray);border-radius:50% 50% 0 0/clamp(40px,6vw,90px) clamp(40px,6vw,90px) 0 0}
+.ttl{text-align:center;margin-bottom:clamp(26px,3.4vw,40px)}
+.ttl .en{display:block;font:600 13px var(--din);letter-spacing:.24em;color:var(--redt);margin-bottom:4px}
+.ttl h2{display:inline-block;font-size:clamp(24px,2.8vw,32px);letter-spacing:.06em;border-bottom:4px solid var(--red);padding-bottom:2px}
+.ttl p{font-size:clamp(16px,1.7vw,19px);font-weight:700;letter-spacing:.08em;margin-top:18px;line-height:1.7}
+.ttl p em{font-style:normal;color:var(--redt)}
+.ttl .small{font-weight:500;font-size:13px;letter-spacing:.02em;max-width:46em;margin:8px auto 0}
+.block+.block{margin-top:clamp(48px,6vw,72px)}
+.st{text-align:center;font-size:18px;letter-spacing:.06em;margin-bottom:6px}
+.st+.small{text-align:center;max-width:44em;margin:0 auto 18px}
+
+/* KPI circles */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.kpi .c{width:min(170px,100%);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;margin:0 auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kpi .c.k{background:var(--card);color:var(--ink);border:3px solid var(--red)}
+.kpi .c b{font:600 clamp(40px,4.6vw,56px)/1 var(--din)}
+.kpi .c small{font-size:13px;font-weight:700;margin-top:2px}
+.kpi h3{font-size:14px;letter-spacing:.04em;line-height:1.55}
+.kpi p{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+
+.kpi .cmp{font-size:12px;line-height:1.55;margin-top:8px;background:var(--card);border-radius:.6rem;padding:6px 8px;color:var(--ink)}
+.kpi .cmp span,.node .cmp span{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--prevt);border-radius:999px;padding:0 8px;margin-right:6px}
+.node .cmp{font-size:12px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;color:var(--sub);margin:0 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.sq{border-radius:3px}
+.panel{background:var(--card);border-radius:1rem;padding:clamp(16px,2.4vw,30px)}
+
+/* site map: red-outline boxes like the area map */
+.map{display:grid;grid-template-columns:minmax(0,.85fr) 34px minmax(0,1.25fr) 34px minmax(0,1fr);align-items:center}
+.col{display:grid;gap:14px}
+.arrow{display:flex;align-items:center;justify-content:center}
+.arrow::before{content:"";width:100%;height:4px;background:var(--prev);border-radius:2px}
+.node{background:var(--card);border:2px solid var(--prev);padding:10px 14px 12px}
+.node.flag{border-color:var(--red)}
+.node .lb{display:block;font-size:15px;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.node.flag .lb{color:var(--redt)}
+.node .lb small{display:block;font-weight:500;font-size:12px;color:var(--sub);letter-spacing:0}
+.node .meter{height:6px;border-radius:3px;background:var(--prev);margin:8px 0 2px}
+.node.flag .meter{background:var(--red)}
+.node .sv{display:flex;flex-wrap:wrap;gap:0 14px;font-size:12px;align-items:baseline}
+.node .sv b{font:600 22px/1.2 var(--din)}
+.node.flag .sv b{color:var(--redt)}
+.node .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:0 10px;border-radius:999px}
+.node .q{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+.cap{text-align:center;margin-top:14px}
+
+/* bars */
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}
+.hb:first-child{border-top:0}
+.hb .track{position:relative;height:24px}
+.hb .bp,.hb .be{position:absolute;left:0;height:10px;border-radius:0 5px 5px 0}
+.hb .bp{top:0;background:var(--prev)}.hb .be{top:13px;background:var(--red)}
+.hb .x{text-align:right;font:600 20px/1 var(--din);white-space:nowrap;color:var(--prevt)}
+.hb .x.hi{color:var(--redt)}
+.vals{font:500 12px var(--din);color:var(--sub);white-space:nowrap}
+
+/* dumbbell */
+.db{display:grid;grid-template-columns:9em minmax(0,1fr) 4.4em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.db:first-child{border-top:0}
+.db .nm{font-size:14px;line-height:1.35;font-weight:700}.db .nm small{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.tr{position:relative;height:30px}
+.tr .ln{position:absolute;top:14px;height:3px;border-radius:2px}
+.tr .p,.tr .c{position:absolute;top:7px;width:17px;height:17px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--card)}
+.tr .p{background:var(--prev)}.tr .c{background:var(--red)}
+.tr .up{background:var(--red);opacity:.4}.tr .dn{background:var(--prev);opacity:.6}
+.tr .vl{position:absolute;top:-9px;font:600 12px var(--din);transform:translateX(-50%);white-space:nowrap}
+.db .chg{text-align:right;font:600 18px/1 var(--din);white-space:nowrap}
+.chg.u{color:var(--redt)}.chg.d{color:var(--prevt)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.notes{display:grid;gap:12px}
+.note{background:var(--card);border-radius:1rem;padding:14px 16px 14px 52px;position:relative;font-size:13px;line-height:1.7}
+.note::before{content:"!";position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 15px/26px var(--din);text-align:center}
+
+/* events */
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.evc{background:var(--card);border-radius:1rem;padding:18px 18px 16px;text-align:center}
+.evc h3{font-size:14px;letter-spacing:.06em}
+.evc .v{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.evc .v s{font:600 20px/1 var(--din);color:var(--prevt);text-decoration:none}
+.evc .v .ar{color:var(--sub)}
+.evc .v b{font:600 38px/1 var(--din)}
+.evc .v b.hi{color:var(--redt)}
+.evc p{font-size:12px;color:var(--sub);line-height:1.6;text-align:left}
+
+/* hypotheses */
+.hyp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.h{background:var(--card);border-radius:1rem;padding:20px 22px 18px}
+.h .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.h .no{flex:none;width:46px;height:46px;border-radius:50%;background:var(--prev);color:#fff;font:600 20px/46px var(--din);text-align:center}
+.h.y .no{background:var(--red)}.h.p .no{background:var(--card);color:var(--redt);border:2px solid var(--red);line-height:42px}
+.h .vd{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--sub)}
+.h.y .vd,.h.p .vd{color:var(--redt)}
+.h h3{font-size:17px;letter-spacing:.03em;line-height:1.45}
+.h ul{margin:0;padding-left:1.15em;font-size:14px;line-height:1.7}.h li{margin:4px 0}
+.h li::marker{color:var(--redt)}
+.h .nx{font-size:13px;font-weight:700;margin-top:12px;background:var(--gray);border-radius:.6rem;padding:8px 12px}
+
+/* fixes */
+.fix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fx{background:var(--gray);border-radius:1rem;padding:22px 20px 20px}
+.fx .ic{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.fx .ic svg{width:28px;height:28px}
+.fx h3{font-size:16px;text-align:center;letter-spacing:.04em;margin-bottom:8px}
+.fx .lv{display:block;text-align:center;font-size:12px;font-weight:700;color:var(--redt);letter-spacing:.08em}
+.fx p{font-size:13px;line-height:1.75}
+code{font:12px ui-monospace,monospace;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.prep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pp{border:2px solid var(--red);border-radius:1rem;padding:16px 18px;background:var(--card)}
+.pp b{display:flex;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.pp h4{margin:0 0 4px;font-size:15px;letter-spacing:.03em}
+.pp p{font-size:12px;color:var(--sub);line-height:1.65}
+.fix+.block{margin-top:clamp(48px,6vw,72px)}
+@media(max-width:960px){.prep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.prep{grid-template-columns:minmax(0,1fr)}}
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pr{background:var(--gray);border-radius:1rem;padding:20px 20px 18px;display:flex;flex-direction:column}
+.pt2{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pt2 b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.pt2 h3{font-size:17px;letter-spacing:.03em;line-height:1.45}
+.pr>p{font-size:14px;line-height:1.75}
+.ev2{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.ev2 li{font-size:12px;font-weight:700;background:var(--card);border-radius:999px;padding:2px 10px}
+.ev2::before{content:"根拠";width:100%;font-size:11px;font-weight:700;color:var(--redt);letter-spacing:.08em}
+.props+.block{margin-top:clamp(48px,6vw,72px)}
+@media(max-width:960px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.props{grid-template-columns:minmax(0,1fr)}}
+.two-eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:960px){.two-eq{grid-template-columns:minmax(0,1fr)}}
+.sh{margin:0 0 10px;font-size:14px;letter-spacing:.04em}
+.stk{margin:10px 0}.stk .yr{font:600 13px var(--din);margin-bottom:4px;display:flex;justify-content:space-between}
+.stk .bar{display:flex;height:30px;border-radius:6px;overflow:hidden}
+.stk .bar span{display:flex;align-items:center;justify-content:center;font:600 12px var(--din);color:#fff;white-space:nowrap;overflow:hidden}
+.srv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sv2{background:var(--card);border-radius:1rem;padding:18px 18px 16px;text-align:center}
+.sv2 .lb2{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+.sv2 b{display:block;font-size:46px;line-height:1.1;color:var(--redt);margin:4px 0 2px}
+.sv2 b small{font-size:.45em}
+.sv2 em{display:block;font-style:normal;font-size:12px;font-weight:700}
+.sv2 p{font-size:12px;color:var(--sub);text-align:left;margin-top:10px;line-height:1.65;border-top:1px solid var(--line);padding-top:10px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.voices blockquote{margin:0;background:var(--card);border-radius:1rem;padding:16px 18px 14px 18px;position:relative;font-size:14px;line-height:1.7;display:flex;flex-direction:column}
+.voices blockquote::before{content:"“";position:absolute;top:-6px;left:12px;font:700 46px/1 var(--din);color:var(--red)}
+.voices blockquote p{padding-top:12px}
+.voices cite{font-style:normal;font-size:12px;font-weight:700;color:var(--redt);margin-top:auto;padding-top:8px}
+@media(max-width:960px){.srv{grid-template-columns:repeat(2,minmax(0,1fr))}.voices{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.srv{grid-template-columns:minmax(0,1fr)}}
+.data{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,72px);padding-top:18px}
+.data ul{margin:8px 0 0;padding-left:1.2em}.data li{margin:4px 0}
+.ft{text-align:center;padding:30px 0 40px;font:500 12px var(--din);letter-spacing:.14em;color:var(--sub)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:6px;opacity:0;z-index:9;max-width:280px;line-height:1.45}
+
+@media(max-width:960px){.map{grid-template-columns:minmax(0,1fr)}.arrow{height:30px}.arrow::before{width:4px;height:100%}
+ .kpis,.ev{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.hyp,.fix{grid-template-columns:minmax(0,1fr)}.hd nav{margin-left:8px}}
+.hd nav{flex:none}
+@media(max-width:640px){.periods{grid-template-columns:minmax(0,1fr)}.hd nav{display:none}}
+@media(max-width:480px){.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}.db{grid-template-columns:6.5em minmax(0,1fr) 3.8em}.ev{grid-template-columns:minmax(0,1fr)}.kpi .c{width:140px}}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap">
+<span class="mark"><i aria-hidden="true"></i>RENEW<small>/2026 サイト振り返り</small></span>
+<nav aria-label="セクション"><a href="#where">どこが見られたか</a><a href="#how">どこから入ったか</a><a href="#why">仮説の検証</a><a href="#next">提言</a></nav>
+</div></header>
+
+<section class="hero">
+<div class="wrap">
+<p class="rv">REVIEW</p>
+<p class="ey">RENEW/2026 公式サイト 導線の振り返り</p>
+<h1>会期中のつまずきは<br><em>「移動手段」</em>と<em>「探す」</em>に<br>集中していた可能性</h1>
+<div class="periods" aria-label="分析の対象期間">
+<div class="pd"><span class="pl">2026 計画期</span><b>2026.9.11 - 10.8</b><em>28日間｜会期前4週間、事前に調べる人の動き</em></div>
+<div class="pd r"><span class="pl">2026 会期中（この資料の中心）</span><b>2026.10.9<small>FRI</small> - 11<small>SUN</small></b><em>3日間｜来場者が現地で使った期間</em></div>
+<div class="pd"><span class="pl">比較：2025 会期中</span><b>2025.10.10<small>FRI</small> - 12<small>SUN</small></b><em>3日間｜入口ページと操作の記録のみ</em></div>
+</div>
+</div>
+</section>
+
+<!-- 01 -->
+<section class="sec g" id="where"><div class="wrap">
+<div class="ttl"><span class="en">01 WHERE</span><h2>どこが見られたか</h2><p>会期中、<em>移動の情報</em>と<em>一覧ページ</em>で<br>来場者が手間取っていた</p></div>
+
+<div class="block">
+<div class="kpis">
+<div class="kpi"><div class="c"><b>6.4</b><small>倍</small></div><h3>移動・アクセス・巡り方ページの<br>1日あたり表示</h3><p>計画期 214回/日 → 会期中 1,358回/日<br>サイト全体は5.1倍</p><p class="cmp"><span>2025年比</span>移動・アクセス系ページの年間表示<br>5,032回 → 12,774回（2.5倍）</p></div>
+<div class="kpi"><div class="c"><b>185</b><small>秒</small></div><h3>ワークショップ一覧の<br>平均滞在（会期中）</h3><p>現地のスマホで探すには長い<br>事業者個別ページは29秒</p><p class="cmp"><span>2025年比</span>ワークショップ一覧の年間平均滞在<br>80秒 → 192秒（2.4倍）</p></div>
+<div class="kpi"><div class="c"><b>1.89</b><small>回</small></div><h3>1人がトップページを<br>開いた回数（会期中）</h3><p>行き先を探すたびに<br>トップへ戻っている可能性</p><p class="cmp"><span>2025年比</span>トップの1人あたり表示（年間）<br>1.70回 → 2.00回</p></div>
+<div class="kpi"><div class="c k"><b>20</b><small>%</small></div><h3>サイト全体で、ページの90%まで<br>スクロールされた割合</h3><p>表示100回あたり20回<br>2025年の会期中は93回</p><p class="cmp"><span>2025年比</span>会期中 93% → 20%</p></div>
+</div>
+</div>
+
+<div class="block">
+<h3 class="st">会期中のサイトの使われ方</h3>
+<p class="small">サイトの階層に、会期中3日間の表示回数（棒）と平均滞在を重ねた図です。<b style="color:var(--redt)">赤枠</b>は困惑の兆しが見られるページ群。線はサイトの階層で、実際に測った移動経路ではありません。</p>
+<div class="panel"><div class="map" id="sitemap"></div></div>
+<p class="small cap">平均滞在は、ページごとの値を利用者数で重み付けした目安です。</p>
+</div>
+
+<div class="block">
+<h3 class="st">昨年との比較：主なページの平均滞在</h3>
+<p class="small">年間のページ単位の比較（2025年は1/1〜12/31、2026年は1/1〜12/17）。会期中だけの2025年データが届くまでの参考として、同じ役割のページどうしを並べました。</p>
+<div class="legend"><span><i style="background:var(--prev)"></i>2025年</span><span><i style="background:var(--red)"></i>2026年</span></div>
+<div class="panel" id="yoyDb"></div>
+<p class="small cap">2026年はボットとみられるアクセス（Windows）が混ざっているため、表示回数はやや多めに出ています。平均滞在はこの影響を受けにくい指標です。</p>
+</div>
+
+<div class="block">
+<h3 class="st">会期中に急に見られたページ群</h3>
+<p class="small">1日あたりの表示回数を、計画期（28日間）と会期中（3日間）で比べました。サイト全体は5.1倍なので、それを超えるもの（赤字）は会期中に特に必要とされた情報です。</p>
+<div class="legend"><span><i class="sq" style="background:var(--prev)"></i>計画期 1日あたり</span><span><i class="sq" style="background:var(--red)"></i>会期中 1日あたり</span></div>
+<div class="panel" id="surgeBars"></div>
+<p class="small cap">2025年の同じ比較は、2025年の計画期と会期中のページパス別データが届きしだい追加します。</p>
+</div>
+</div></section>
+
+<!-- 02 -->
+<section class="sec" id="how"><div class="wrap">
+<div class="ttl"><span class="en">02 HOW</span><h2>どこから入ったか</h2><p>交通ページが<em>新たな入口</em>に。<br>規模は前年並みで、<em>スクロールだけが大きく減少</em></p></div>
+
+<div class="block">
+<h3 class="st">会期中の入口ページ</h3>
+<p class="small">会期中にサイトを開いた最初のページ（セッション数）。2025年（10/10〜12）と2026年（10/9〜11）の比較です。</p>
+<div class="legend"><span><i style="background:var(--prev)"></i>2025年</span><span><i style="background:var(--red)"></i>2026年</span></div>
+<div class="two">
+<div class="panel" style="background:var(--gray)" id="entryDb"></div>
+<div class="notes">
+<div class="note"><b>ガイドマップPDFの減少（883→185）</b>は、2025年は有料だった紙のパンフレットを2026年は無料で配ったことによるもので、ウェブの改善による変化ではありません。</div>
+<div class="note">ワークショップ一覧と工房見学一覧からの入口が4〜5倍に。目的のページを直接開く人が増えています。</div>
+<div class="note">交通は、2025年はタクシーのお知らせ記事、2026年は「当日の移動手段」ページ。見どころは日ごとの見どころ記事の合計です。</div>
+</div>
+</div>
+</div>
+
+<div class="block">
+<h3 class="st">操作の記録（会期中 2025年 → 2026年）</h3>
+<p class="small">GA4が自動で記録する操作の比較。ページ表示と利用者数がほぼ同じなので、そのまま比べられます。</p>
+<div class="ev" style="background:var(--gray);border-radius:1rem;padding:14px">
+<div class="evc"><h3>ページ表示</h3><div class="v"><s>52,834</s><span class="ar">→</span><b>51,454</b></div><p>利用者 8,289 → 8,264人。規模は前年並み</p></div>
+<div class="evc"><h3>90%までスクロール</h3><div class="v"><s>49,343</s><span class="ar">→</span><b class="hi">10,194</b></div><p>表示100回あたり93回 → 20回。ページが長くなり、下の方が読まれていない可能性</p></div>
+<div class="evc"><h3>外部リンクのクリック</h3><div class="v"><s>6,535</s><span class="ar">→</span><b>7,384</b></div><p>1人あたり1.97 → 2.34回。地図・予約・タクシーなど外部への移動が増加</p></div>
+<div class="evc"><h3>ファイルのダウンロード</h3><div class="v"><s>231</s><span class="ar">→</span><b>4</b></div><p>紙のパンフレットの無料化でPDFの需要が減ったことに加え、PDFの開き方の変更（外部リンク扱い）の影響</p></div>
+</div>
+</div>
+
+<div class="block">
+<h3 class="st">見られている端末</h3>
+<p class="small">OS別の「読まれた訪問」（エンゲージのあったセッション）の割合と、1人あたりの平均滞在。年間の比較です（2025年は1/1〜12/31、2026年は1/1〜12/17）。会期中だけの端末別データは未取得です。</p>
+<div class="legend"><span><i class="sq" style="background:var(--red)"></i>iPhone（iOS）</span><span><i class="sq" style="background:var(--pink)"></i>Android</span><span><i class="sq" style="background:var(--prevt)"></i>Windows</span><span><i class="sq" style="background:var(--prev)"></i>Mac</span><span><i class="sq" style="background:var(--line)"></i>その他</span></div>
+<div class="two two-eq">
+<div class="panel" style="background:var(--gray)"><h4 class="sh">読まれた訪問の端末構成</h4><div id="osStack"></div><p class="small" style="margin-top:8px">スマホ（iPhone＋Android）は2025年 54% → 2026年 52%。読まれた訪問の半分強がスマホです。</p></div>
+<div class="panel" style="background:var(--gray)"><h4 class="sh">1人あたりの平均滞在</h4><div class="legend" style="justify-content:flex-start"><span><i style="background:var(--prev)"></i>2025年</span><span><i style="background:var(--red)"></i>2026年</span></div><div id="osDb"></div></div>
+</div>
+<div class="notes" style="margin-top:12px">
+<div class="note"><b>Windowsは2026年に利用者が2.9倍（16,296→46,583人）に増えた一方、平均滞在は157秒→55秒に急落しました。</b>ボットとみられるアクセスが混ざっているため、Windowsの数字は割り引いて見てください。読まれた訪問の数はほぼ横ばい（18,092→19,142）です。</div>
+<div class="note">スマホの滞在は伸びています（iPhone 61→77秒、Android 66→110秒）。新サイトでスマホでも読まれるようになった一方、一覧ページでの長い滞在（185秒）は「探すのに時間がかかる」とも読めます。会期中のスマホとパソコンの違いは、端末別のページデータが届けば分けられます。</div>
+</div>
+</div>
+</div></section>
+
+<!-- 03 -->
+<section class="sec g" id="why"><div class="wrap">
+<div class="ttl"><span class="en">03 WHY</span><h2>仮説の検証</h2><p>8つの仮説のうち、<em>2つに裏付け</em>。アンケートの声も合わせて検証</p><p class="small">反省MTGで議論する仮説ごとに、手元のデータで言えることと、MTGで確認したいことをまとめました。</p></div>
+<div class="legend"><span><i style="background:var(--red)"></i>裏付けあり</span><span><i style="background:var(--card);border:2px solid var(--red)"></i>一部裏付け</span><span><i style="background:var(--prev)"></i>判断できない・前提が違う</span></div>
+<div class="hyp" id="hypList"></div>
+
+<div class="block">
+<h3 class="st">来場者アンケートとの接点</h3>
+<p class="small">「RENEW/2026 実績報告書」（12月4日版、来場者514件・事業者114件の回答）から、サイトの使われ方と結びつく数字です。</p>
+<div class="srv">
+<div class="sv2"><span class="lb2">同行者「おひとり」</span><b class="num">21.6<small>%</small></b><em>前年から＋7ポイント</em><p>一人で巡る人が増え、サイトだけを頼りに回る人が増えている。交通ページの見直し（1人1.94回）や一覧での長い滞在と重なる。</p></div>
+<div class="sv2"><span class="lb2">県外からの来場</span><b class="num">43.6<small>%</small></b><em>県外来場者の宿泊率 66.5%</em><p>土地勘のない人が半分近く。計画期のサイトでの下調べと、当日の移動の案内がともに重要。</p></div>
+<div class="sv2"><span class="lb2">交通手段</span><b class="num">58.8<small>%</small></b><em>自家用車。バス7.0%、タクシー4.4%</em><p>タクシーは前年から大きく減り、シャトルバスは利用293回（前年168回）。交通ページへの集中は、移動手段そのものの不足とも重なっている。</p></div>
+<div class="sv2"><span class="lb2">情報入手元「Instagram」</span><b class="num">14.6<small>%</small></b><em>WEBメディア4.7%。最多は友人・知人31.9%</em><p>サイトは来場を決める場より、来ると決めた人が計画を立てる場。入口よりも「調べやすさ」が成果に直結する。</p></div>
+</div>
+<h4 class="sh" style="margin-top:22px;text-align:center">サイトに関わる声</h4>
+<div class="voices">
+<blockquote><p>行きたい工房をサイトで探して、Google mapへ飛ぶと、その工房ではなくて全体マップにしかならなかったのがわかりづらかった。</p><cite>来場者 → 仮説07</cite></blockquote>
+<blockquote><p>モデルコースを作ってほしい。移動手段込みで。</p><cite>来場者 → 仮説01・02</cite></blockquote>
+<blockquote><p>AI botがあると、チャット形式で質問しながら巡り先を考えられるのでとても良いと思いました。</p><cite>来場者 → 仮説02</cite></blockquote>
+<blockquote><p>シャトルバスの定員・本数が少ない。タクシーもいつ来ていただけるか分からない。</p><cite>来場者 → 仮説01</cite></blockquote>
+<blockquote><p>土日は工場見学を行っていなかったが、工場見学をやっていると思って来場される方が複数いた。</p><cite>事業者 → 仮説05</cite></blockquote>
+</div>
+</div>
+</div></section>
+
+<!-- 04 -->
+<section class="sec" id="next"><div class="wrap">
+<div class="ttl"><span class="en">04 NEXT</span><h2>2027年への提言</h2><p>データから導いた、<em>6つの提言</em></p></div>
+<div class="props"><div class="pr"><div class="pt2"><b class="num">01</b><h3>会期中は「当日モード」のトップに</h3></div><p>会期中はトップの最上部を、当日の移動手段・今日の見どころ・マップへの入口に切り替える。トップに何度も戻る人が、そこで迷わず次へ進めるようにする。</p><ul class="ev2"><li>移動系ページの1日あたり表示 6.4倍</li><li>トップは1人1.89回</li><li>見どころ記事は65〜95秒</li></ul></div><div class="pr"><div class="pt2"><b class="num">02</b><h3>交通の情報を1か所にまとめる</h3></div><p>「当日の移動手段」「アクセス」「巡り方」に分かれた交通の情報を、当日用の1ページにまとめる。紙のパンフレットや現地のQRコードも、すべてそのページに向ける。</p><ul class="ev2"><li>当日の移動手段は1人1.94回</li><li>交通ページからの直接の入口 561件</li><li>年間の表示は前年の2.5倍</li></ul></div><div class="pr"><div class="pt2"><b class="num">03</b><h3>一覧で「探す」時間を短く</h3></div><p>ワークショップ・工房見学の一覧の上部に「今日やっている」「エリア」で絞り込める操作を、スマホの1画面目に置く。</p><ul class="ev2"><li>ワークショップ一覧 185秒（前年の2.4倍）</li><li>日付別の絞り込みは1回</li><li>ジャンル別は最大41回</li></ul></div><div class="pr"><div class="pt2"><b class="num">04</b><h3>事業者ページの要点を上に</h3></div><p>実施日・場所（地図）・予約ボタンを、事業者ページとワークショップ詳細のスマホの1画面目に集める。地図のリンクは全体マップではなく、その工房の位置を直接開くようにする。</p><ul class="ev2"><li>90%までのスクロール 93%→20%</li><li>事業者個別は平均29秒</li><li>ワークショップ詳細は23秒</li><li>アンケート「地図が全体マップになる」</li></ul></div><div class="pr"><div class="pt2"><b class="num">05</b><h3>英語版は当日の情報を優先</h3></div><p>会期中に急増する英語版の利用に合わせ、交通・地図・事業者の基本情報を英語で必ずそろえ、日本語ページに戻らずに用が足りるようにする。</p><ul class="ev2"><li>英語版は会期中に12倍</li><li>平均滞在は17秒</li></ul></div><div class="pr"><div class="pt2"><b class="num">06</b><h3>公開前と会期前のリンク点検</h3></div><p>会期前に、交通・予約・地図などの外部リンクを一括で点検する。過去年のページには「最新の開催情報はこちら」の案内を出す。</p><ul class="ev2"><li>タクシー（RYDE PASS）へのリンク切れ</li><li>過去年ページが会期中に618回表示</li></ul></div></div>
+
+<div class="block">
+<h3 class="st">2027年に向けた計測の準備</h3>
+<p class="small">今回は経路とクリック先が見られなかったため、次回の振り返りに向けて会期前に整えておくこと。</p>
+<div class="prep">
+<div class="pp"><b class="num">01</b><h4>データ保持期間を14か月に</h4><p>管理 → データの収集と修正 → データ保持。変更した日以降のデータが、会期後も探索で見られるようになる</p></div>
+<div class="pp"><b class="num">02</b><h4>BigQueryと連携</h4><p>管理 → サービス間のリンク設定。連携した日以降の全データを期限なしで残せる（無料枠で足りる規模）</p></div>
+<div class="pp"><b class="num">03</b><h4>Microsoft Clarityを導入</h4><p>無料。タップが集中した箇所や、実際の操作の録画が見られ、デザインの反省に直接使える</p></div>
+<div class="pp"><b class="num">04</b><h4>会期直後に経路を保存</h4><p>会期が終わったら、交通ページ・トップ・一覧を始点にした経路データ探索をすぐ書き出しておく</p></div>
+</div>
+</div>
+
+<div class="data small">
+<h3 style="color:var(--ink);font-size:15px">データと、まだ足りないもの</h3>
+<ul>
+<li>出典：GA4 プロパティ「renew2018 - GA4」。2026年の計画期（9月11日〜10月8日）と会期中（10月9日〜11日）の「ページとスクリーン」（ページパス別）、「ランディング ページ」、「イベント」。2025年の会期中（10月10日〜12日）の「ランディング ページ」と「イベント」。</li>
+<li>ページ群の分類は、ページパスから機械的に分けた概算です。</li>
+<li><b>2025年会期中のページパス別データ</b>は、いただいたファイルが2026年分の重複だったため未反映です。入れると、ページ群ごとの前年比較ができます。</li>
+<li><b>取得できないもの</b>：GA4のデータ保持期間が2か月だったため、会期中の経路データ探索（実際の移動経路）と、外部リンクのURL別クリック（Googleマップへの移動の確認）は見られません。</li>
+<li><b>まだ取得できるもの</b>：デバイス別のページデータ（通常のレポートで、ページパスにデバイス カテゴリを掛け合わせたもの）。</li>
+</ul>
+</div>
+</div></section>
+
+<p class="ft">RENEW/2026 WEBSITE UX REVIEW</p>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+const tip=document.getElementById('tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+ tip.textContent=t.dataset.tip;tip.style.opacity=1;
+ tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';
+ tip.style.top=(e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+16)+'px'});
+
+/* site map */
+const maxV=13243;
+const node=n=>`<div class="node${n.f?' flag':''}" data-tip="${n.nm}｜会期中 ${fmt(n.v)}回・平均滞在 ${n.t}秒"><span class="lb">${n.nm}${n.s?`<small>${n.s}</small>`:''}</span>
+<div class="meter" style="width:${Math.max(4,n.v/maxV*100)}%"></div>
+<div class="sv"><span><b>${fmt(n.v)}</b> 回</span><span><b>${n.t}</b> 秒</span>${n.r?`<span>1人 <b>${n.r}</b> 回</span>`:''}</div>
+${n.tag?`<span class="tag">${n.tag}</span>`:''}${n.q?`<p class="q">${n.q}</p>`:''}${n.c?`<p class="cmp"><span>2025年比</span>${n.c}</p>`:''}</div>`;
+const c1=[{nm:'トップページ',v:10801,t:44,r:1.89,c:'年間の平均滞在 36秒 → 45秒',q:'1人が約2回開いている。行き先を探すたびにトップへ戻る「行き来」の可能性'},
+ {nm:'お知らせ記事',s:'うち日ごとの見どころ記事 1,074回',v:3338,t:49,q:'見どころ記事は65〜95秒とよく読まれている'},
+ {nm:'英語版',v:541,t:17,f:1,tag:'滞在が短い',q:'会期中に1日あたり12倍に増えたが、17秒で離脱'}];
+const c2=[{nm:'事業者一覧・絞り込み',s:'ワークショップ一覧 185秒、工房見学一覧 107秒',v:5537,t:129,f:1,c:'年間の平均滞在 ワークショップ一覧 80→192秒、工房見学一覧 72→118秒',tag:'探すのに時間がかかる',q:'目当ての工房やワークショップを探して、一覧に長く留まっている'},
+ {nm:'移動・アクセス・巡り方',s:'当日の移動手段 1,569回（1人1.94回）',v:4073,t:48,f:1,c:'年間の表示 5,032 → 12,774回',tag:'何度も見直されている',q:'会期中に6.4倍。交通ページは入口としても561回'},
+ {nm:'コンテンツ・イベント',v:4017,t:42},
+ {nm:'ガイドマップPDF',v:1140,t:19,c:'PDF公開記事の年間表示 7,689 → 3,106回（紙の無料化の影響）',q:'19秒でPDFへ移動。紙のパンフレットが手元にない人が開いているとみられる'}];
+const c3=[{nm:'事業者個別',s:'約120社のページの合計',v:13243,t:29,q:'最も見られているが、1ページ29秒と短い'},
+ {nm:'ワークショップ等の詳細',v:5756,t:23,q:'23秒。予約は外部サイトへ移動'}];
+document.getElementById('sitemap').innerHTML=`<div class="col">${c1.map(node).join('')}</div><div class="arrow" aria-hidden="true"></div><div class="col">${c2.map(node).join('')}</div><div class="arrow" aria-hidden="true"></div><div class="col">${c3.map(node).join('')}</div>`;
+
+
+/* yoy dumbbell (avg engagement time, annual) */
+const yy=[{n:'ワークショップ一覧',a:80,b:192},{n:'工房見学一覧',a:72,b:118},{n:'事業者一覧',a:62,b:91},{n:'交通の案内',s:'シャトル・タクシー記事 → 当日の移動手段',a:89,b:81},{n:'アクセス',s:'ACCESS / STAY → アクセス',a:62,b:51},{n:'トップページ',a:36,b:45},{n:'PDF公開記事',s:'パンフレット → ガイドマップ',a:30,b:19}];
+const ym=200;
+document.getElementById('yoyDb').innerHTML=yy.map(i=>{const pa=i.a/ym*100,pb=i.b/ym*100,up=i.b>=i.a,d=Math.round((i.b-i.a)/i.a*100);
+ return `<div class="db" data-tip="${i.n}｜2025年 ${i.a}秒 → 2026年 ${i.b}秒"><div class="nm">${i.n}${i.s?`<small>${i.s}</small>`:''}</div><div class="tr"><div class="ln ${up?'up':'dn'}" style="left:${Math.min(pa,pb)}%;width:${Math.abs(pb-pa)}%"></div><div class="p" style="left:${pa}%"></div><div class="c" style="left:${pb}%"></div><div class="vl" style="left:${pb}%">${i.b}秒</div></div><div class="chg ${up?'u':'d'}">${(d>=0?'+':'')+d}%</div></div>`}).join('');
+
+
+/* devices */
+const OS={2025:[['iOS',24848,'var(--red)'],['Android',9134,'var(--pink)'],['Windows',18092,'var(--prevt)'],['Mac',9140,'var(--prev)'],['その他',1149,'var(--line)']],
+2026:[['iOS',23546,'var(--red)'],['Android',9656,'var(--pink)'],['Windows',19142,'var(--prevt)'],['Mac',10565,'var(--prev)'],['その他',804,'var(--line)']]};
+document.getElementById('osStack').innerHTML=[2025,2026].map(y=>{const t=OS[y].reduce((a,b)=>a+b[1],0);return `<div class="stk"><div class="yr"><span>${y}</span><span>${fmt(t)} 訪問</span></div><div class="bar">${OS[y].map(o=>{const pc=o[1]/t*100;return `<span style="width:${pc}%;background:${o[2]};${o[0]==='その他'||o[0]==='Android'?'color:#1a1a1a':''}" data-tip="${y}年 ${o[0]}｜${fmt(o[1])}訪問（${pc.toFixed(0)}%）">${pc>7?o[0]+' '+pc.toFixed(0)+'%':''}</span>`}).join('')}</div></div>`}).join('');
+const od=[{n:'iPhone（iOS）',a:61,b:77},{n:'Android',a:66,b:110},{n:'Mac',a:140,b:181},{n:'Windows',s:'ボットの影響あり',a:157,b:55}];
+document.getElementById('osDb').innerHTML=od.map(i=>{const m=200,pa=i.a/m*100,pb=i.b/m*100,up=i.b>=i.a,d=Math.round((i.b-i.a)/i.a*100);return `<div class="db" data-tip="${i.n}｜2025年 ${i.a}秒 → 2026年 ${i.b}秒"><div class="nm">${i.n}${i.s?`<small>${i.s}</small>`:''}</div><div class="tr"><div class="ln ${up?'up':'dn'}" style="left:${Math.min(pa,pb)}%;width:${Math.abs(pb-pa)}%"></div><div class="p" style="left:${pa}%"></div><div class="c" style="left:${pb}%"></div><div class="vl" style="left:${pb}%">${i.b}秒</div></div><div class="chg ${up?'u':'d'}">${(d>=0?'+':'')+d}%</div></div>`}).join('');
+
+/* surge bars */
+const sg=[['英語版',14,180],['移動・アクセス・巡り方',214,1358],['ガイドマップPDF',63,380],['事業者一覧・絞り込み',323,1846],['お知らせ記事',205,1113],['トップページ',678,3600],['事業者個別',846,4414],['コンテンツ・イベント',280,1339],['ワークショップ等の詳細',421,1919],['まちひとしごと',87,323],['過去年のページ',105,206]];
+const sm=Math.max(...sg.map(s=>s[2]));
+document.getElementById('surgeBars').innerHTML=sg.map(s=>{const r=s[2]/s[1];return `<div class="hb" data-tip="${s[0]}｜計画期 ${fmt(s[1])}回/日 → 会期中 ${fmt(s[2])}回/日"><div>${s[0]}<div class="vals">${fmt(s[1])} → ${fmt(s[2])} /日</div></div><div class="track"><div class="bp" style="width:${s[1]/sm*100}%"></div><div class="be" style="width:${s[2]/sm*100}%"></div></div><div class="x${r>5.1?' hi':''}">×${r.toFixed(1)}</div></div>`}).join('');
+
+/* entry dumbbell */
+const en=[{n:'トップページ',a:7131,b:7088},{n:'ガイドマップPDF',s:'2025年はパンフレット',a:883,b:185},{n:'交通',s:'タクシー記事／移動手段',a:218,b:561},{n:'アクセス',a:477,b:266},{n:'見どころ記事',a:230,b:174},{n:'ワークショップ一覧',a:58,b:237},{n:'工房見学一覧',a:33,b:177},{n:'巡り方',s:'2026年に新設',a:0,b:178},{n:'事業者一覧',a:274,b:123}];
+const em=Math.max(...en.slice(1).flatMap(i=>[i.a,i.b]))*1.05;
+document.getElementById('entryDb').innerHTML=en.map(i=>{const top=i.n==='トップページ';const sc=top?7131*1.05:em;const pa=Math.min(i.a/sc*100,100),pb=Math.min(i.b/sc*100,100),up=i.b>=i.a,d=i.a?Math.round((i.b-i.a)/i.a*100):null;
+ return `<div class="db" data-tip="${i.n}｜2025年 ${fmt(i.a)} → 2026年 ${fmt(i.b)}セッション"><div class="nm">${i.n}${i.s?`<small>${i.s}</small>`:''}${top?'<small>（別の目盛り）</small>':''}</div><div class="tr"><div class="ln ${up?'up':'dn'}" style="left:${Math.min(pa,pb)}%;width:${Math.abs(pb-pa)}%"></div>${i.a?`<div class="p" style="left:${pa}%"></div>`:''}<div class="c" style="left:${pb}%"></div><div class="vl" style="left:${pb}%">${fmt(i.b)}</div></div><div class="chg ${up?'u':'d'}">${d===null?'NEW':(d>=0?'+':'')+d+'%'}</div></div>`}).join('');
+
+/* hypotheses */
+const H=[
+ ['y','移動手段が分からず、何度も確認した',['「当日の移動手段」ページは会期中に1,569回、1人あたり1.94回見られている','移動・アクセス・巡り方のページ群は、1日あたり計画期の6.4倍（全体は5.1倍）','交通ページから見始めた人が561セッション。ブックマークやQRコードから直接開かれている','タクシー（RYDE PASS）へのリンクが壊れたURLになっている記録がある','アンケート：「シャトルバスの本数が少ない」「タクシーがつかまらない」の声。サイトの分かりにくさに、移動手段そのものの不足が重なっている'],'代わりに確認：案内所スタッフへの聞き取り（交通の質問の多さ）、問い合わせ・SNSのDMの内容'],
+ ['y','探したい工房やワークショップを探しにくい',['会期中のワークショップ一覧の平均滞在は185秒、工房見学一覧は107秒。現地のスマホで探すには長い','ジャンルや日付で絞り込んだページはほとんど見られていない（ジャンル別は最大41回、日付別は1回）','アンケート：「モデルコースを作ってほしい（移動手段込みで）」「チャットで質問しながら巡り先を考えたい」'],'MTGで確認：絞り込みが見つけやすい位置にあるか、スマホで使いやすいか'],
+ ['p','事業者の個別ページで必要な情報が得られない',['事業者個別ページは会期中13,243回と最も見られているが、平均29秒と短い','ワークショップ詳細は23秒。予約や地図のため外部へすぐ移動している可能性もあり、短いこと自体は問題とは限らない','90%までスクロールされた割合が、2025年の93%から20%に下がった。ページ下部の情報（地図、実施日など）が見られていない可能性'],'MTGで確認：個別ページで地図・実施日・予約ボタンがスマホの1画面目に入っているか'],
+ ['p','トップに何度も戻る「行き来」が起きている',['トップページは1人あたり1.89回開かれている','2025年（更新前のサイト）との比較：トップの1人あたり表示は年間で1.70回 → 2.00回に増加。トップから見始めた会期中のセッションの平均滞在も104秒 → 139秒に伸びており、トップで行き先を探す時間が長くなっている可能性','一覧→個別→トップ→一覧…の行き来が考えられるが、経路データがないため確定できない'],'経路データは保持期間切れで取得不可。MTGで確認：一覧・個別ページからトップ以外へ戻る手段（パンくず、一覧へ戻るボタン）があるか'],
+ ['p','当日の実施内容（日付ごとの開催）が分かりにくい',['日ごとの見どころ記事は65〜95秒とよく読まれ、合計1,074回。日付ごとの情報への需要は高い','日付で絞り込むページは会期中に1回しか見られていない','事業者アンケートには「土日も工場見学をしていると思って来た人がいた」との声'],'MTGで確認：事業者ページに実施日がひと目で分かる表示があるか'],
+ ['n','紙のパンフレットとウェブの役割分担',['PDFから見始めた人は883から185セッションに減ったが、2025年は有料だった紙のパンフレットを2026年は無料にした影響。ウェブの改善とは言えない','それでもPDFのページは会期中1,140回、19秒でPDFへ移動。紙が手元にない人が開いている','仮説：紙を手にした来場者は、紙に載っていない情報（当日の移動手段、ワークショップの実施日や予約）をウェブで探した。交通ページからの直接の入口561件や、ワークショップ一覧の185秒の滞在と合う','仮説：紙に載せたQRコードの行き先が、交通ページなどの入口の数を押し上げた可能性','事業者アンケート：「配布のパンフレットが少なく、2度本部へもらいに行った」。紙の需要は依然高い'],'MTGで確認：紙のQRコードの行き先、紙とウェブで情報の載せ分けや食い違いがなかったか','前年と前提が違う'],
+ ['p','Googleマップ（マイマップ・各事業者の地図リンク）への移動で迷った',['アンケート：「行きたい工房をサイトで探してGoogle mapへ飛ぶと、その工房ではなく全体マップにしかならなかった」','外部リンクのクリックは1人あたり1.97回から2.34回に増加','どのリンク先へのクリックかは、GA4の保持期間切れで分からない'],'MTGで確認：事業者ページの地図リンクが、その工房の位置ではなく全体マップ（マイマップ）を開く作りになっていないか'],
+ ['p','英語版がうまく機能していない',['英語版は会期中に1日あたり計画期の12倍に増えたが、平均滞在は17秒','現地にいる海外からの来場者が開いて、すぐ離れている可能性','アンケート：県外来場者のうち海外からの割合は微増'],'MTGで確認：英語版で翻訳されていないページや、日本語に戻ってしまう箇所がないか']
+];
+const lab={y:'裏付けあり',p:'一部裏付け',n:'このデータでは判断できない'};
+document.getElementById('hypList').innerHTML=H.map((h,i)=>`<div class="h ${h[0]}"><div class="top"><span class="no">${String(i+1).padStart(2,'0')}</span><div><span class="vd">${h[4]||lab[h[0]]}</span><h3>${h[1]}</h3></div></div><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="nx">${h[3]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
